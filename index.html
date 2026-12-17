@@ -3,225 +3,298 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a12">
-<title>CineAI - AI Video Studio</title>
-
+<title>CineAI Studio 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090a12;color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #25263b;
-}
+body{margin:0;background:#090a12;color:#fff;font-family:Arial,sans-serif}
+header{padding:19px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29283d}
 .logo{font-size:25px;font-weight:900;color:#a78bfa}
 .logo span{color:white}
-.tag{font-size:11px;color:#aaa}
-main{max-width:850px;margin:auto;padding:22px 16px}
-h1{font-size:30px;margin-bottom:8px}
-.sub{color:#a5a5b5;font-size:14px;line-height:1.6}
-.card{
- background:#141522;border:1px solid #292a40;
- border-radius:16px;padding:19px;margin-top:20px;
-}
-h2{font-size:17px;margin:0 0 16px}
-label{display:block;color:#c5c5d5;font-size:13px;margin:15px 0 8px}
-textarea,select,input{
- width:100%;background:#0c0d18;border:1px solid #373850;
- border-radius:10px;color:white;padding:13px;
- font-size:14px;outline:none;
-}
-textarea{height:125px;resize:vertical}
+.tag{font-size:10px;color:#aaa}
+main{max-width:850px;margin:auto;padding:20px 15px}
+h1{font-size:29px;margin:12px 0}
+h2{font-size:18px}
+.sub{color:#aaa;line-height:1.6;font-size:14px}
+.card{background:#151522;border:1px solid #302e45;border-radius:15px;padding:17px;margin:17px 0}
+label{display:block;font-size:13px;color:#c9c4dc;margin:14px 0 8px}
+textarea,input,select{width:100%;padding:13px;background:#0c0d18;border:1px solid #39374e;border-radius:9px;color:white;font-size:14px}
+textarea{height:110px;resize:vertical}
 select{height:45px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{
- border:0;border-radius:11px;padding:15px;
- font-size:15px;font-weight:bold;cursor:pointer;
-}
-.generate{
- width:100%;margin-top:20px;color:white;
- background:linear-gradient(100deg,#7654ed,#ad58d9);
-}
-button:active{transform:scale(.98)}
-.preview{
- min-height:155px;border:1px dashed #55516f;
- border-radius:12px;background:#0c0d18;
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;text-align:center;padding:20px;
- color:#aaa;
-}
-.scene{
- text-align:left;background:#202034;padding:13px;
- border-radius:10px;margin-top:10px;
-}
-.scene strong{color:#c4aaff}
+button{border:0;border-radius:10px;padding:14px;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{width:100%;margin-top:20px;color:white;background:linear-gradient(100deg,#7654ed,#b14fce)}
+.secondary{background:#29243e;color:#d7c8ff;margin-top:12px;width:100%}
+.result{display:none}
+.scene{background:#202034;border-radius:10px;padding:14px;margin:12px 0;line-height:1.6}
+.scene h3{color:#c5aaff;font-size:15px}
 .small{font-size:12px;color:#aaa;line-height:1.6}
-.pill{
- display:inline-block;background:#28213e;
- color:#c5aaff;padding:7px 10px;
- border-radius:20px;font-size:11px;margin:4px;
-}
-footer{text-align:center;color:#777;font-size:12px;padding:25px}
+.pill{display:inline-block;background:#302744;color:#d7c3ff;padding:7px 10px;border-radius:20px;font-size:11px;margin:3px}
+.character{background:#202034;padding:13px;border-radius:10px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="logo">Cine<span>AI</span> ✦</div>
- <div class="tag">AI VIDEO STUDIO</div>
+ <div class="tag">STORY STUDIO 2.0</div>
 </header>
 
 <main>
- <h1>Bring your imagination to life.</h1>
- <p class="sub">One prompt. A complete cinematic story. Create your next masterpiece with CineAI.</p>
+ <span class="pill">✦ VERSION 2.0</span>
+ <h1>Let's create a movie.</h1>
+ <p class="sub">Your imagination is the beginning. Build a story, characters, scenes and a cinematic production plan.</p>
 
- <div class="card">
-  <h2>✦ Create your video</h2>
-
+ <section class="card">
+  <h2>🎬 01 — Your movie idea</h2>
   <label>Describe your story</label>
-  <textarea id="prompt" placeholder="Example: A young warrior discovers a mysterious dragon in an ancient forest..."></textarea>
+  <textarea id="idea" placeholder="Example: A young warrior discovers a dragon in an ancient kingdom. Together they must defeat an evil king..."></textarea>
+
+  <label>Movie title (optional)</label>
+  <input id="title" placeholder="Give your movie a name">
 
   <div class="grid">
    <div>
-    <label>Video style</label>
+    <label>Visual style</label>
     <select id="style">
-     <option>Cinematic 3D Animation</option>
-     <option>Realistic Cinematic</option>
+     <option>3D Animation</option>
+     <option>Realistic Cinema</option>
      <option>Anime</option>
      <option>Fantasy</option>
      <option>Cartoon</option>
     </select>
    </div>
-
+   <div>
+    <label>Genre</label>
+    <select id="genre">
+     <option>Fantasy Adventure</option>
+     <option>Action</option>
+     <option>Romance</option>
+     <option>Comedy</option>
+     <option>Horror</option>
+     <option>Science Fiction</option>
+     <option>Drama</option>
+     <option>Mystery</option>
+    </select>
+   </div>
    <div>
     <label>Duration</label>
     <select id="duration">
-     <option>30 seconds</option>
      <option>1 minute</option>
      <option>3 minutes</option>
      <option>5 minutes</option>
+     <option>10 minutes</option>
+     <option>15 minutes</option>
     </select>
    </div>
-
    <div>
-    <label>Video format</label>
-    <select id="format">
-     <option>9:16 - Shorts / Reels</option>
-     <option>16:9 - YouTube</option>
-     <option>1:1 - Square</option>
-    </select>
-   </div>
-
-   <div>
-    <label>Voice style</label>
-    <select id="voice">
-     <option>Natural English</option>
-     <option>Deep Cinematic</option>
-     <option>Female Narrator</option>
-     <option>Male Narrator</option>
-     <option>Character Voices</option>
+    <label>Language</label>
+    <select id="language">
+     <option>English</option>
+     <option>Hindi</option>
+     <option>Tamil</option>
+     <option>Spanish</option>
     </select>
    </div>
   </div>
 
-  <label>Background music</label>
-  <select id="music">
-   <option>Epic Cinematic</option>
-   <option>Emotional</option>
-   <option>Mysterious</option>
-   <option>Fantasy Adventure</option>
-   <option>No Music</option>
+  <label>Number of main characters</label>
+  <select id="cast">
+   <option>2</option>
+   <option>1</option>
+   <option>3</option>
+   <option>4</option>
   </select>
 
-  <button class="generate" onclick="generate()">✦ Generate My Story</button>
-  <p class="small" style="text-align:center">First version · Storyboard demo mode</p>
- </div>
+  <button class="primary" onclick="createMovie()">✦ CREATE MY MOVIE PLAN</button>
+  <p class="small">Local story-planning engine. No API key required.</p>
+ </section>
 
- <div class="card">
-  <h2>🎬 Your creation</h2>
-  <div class="preview" id="preview">
-   <div style="font-size:35px">🎥</div>
-   <p>Your cinematic storyboard will appear here.</p>
-   <span class="small">Enter a story above to get started.</span>
-  </div>
- </div>
+ <section class="card result" id="results">
+  <h2>✨ Your movie production plan</h2>
+  <div id="movieInfo"></div>
 
- <div class="card">
-  <h2>✨ What CineAI is building towards</h2>
-  <span class="pill">AI Video</span>
-  <span class="pill">Character Voices</span>
+  <h2>👥 Character profiles</h2>
+  <div id="characters"></div>
+
+  <h2>🎞️ Scene-by-scene screenplay</h2>
+  <div id="scenes"></div>
+
+  <h2>🎙️ Voice direction</h2>
+  <div id="voicePlan"></div>
+
+  <h2>🎵 Music and sound design</h2>
+  <div id="musicPlan"></div>
+
+  <button class="primary" onclick="downloadScript()">⬇ DOWNLOAD MY SCRIPT</button>
+  <button class="secondary" onclick="window.print()">PRINT / SAVE AS PDF</button>
+ </section>
+
+ <section class="card">
+  <h2>🚀 Future CineAI features</h2>
+  <span class="pill">AI Story Writing</span>
+  <span class="pill">Consistent Characters</span>
+  <span class="pill">AI Voices</span>
+  <span class="pill">Video Generation</span>
   <span class="pill">Background Music</span>
-  <span class="pill">Sound Effects</span>
-  <span class="pill">Scene Generation</span>
-  <span class="pill">HD Export</span>
-  <p class="small">These are planned capabilities. Actual video, voice and music generation will require connecting compatible AI services.</p>
- </div>
+  <span class="pill">Automatic Editing</span>
+  <p class="small">Real AI media generation will be added through external services in a later version.</p>
+ </section>
 </main>
 
-<footer>Made with imagination ✦ CineAI</footer>
+<footer>CineAI Studio · Imagine without limits ✦</footer>
 
 <script>
-function escapeHTML(str){
- return str.replace(/[&<>"']/g,function(c){
-  return {
-   '&':'&amp;',
-   '<':'&lt;',
-   '>':'&gt;',
-   '"':'&quot;',
-   "'":'&#39;'
-  }[c];
- });
+let currentScript="";
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-function generate(){
- const prompt=document.getElementById("prompt").value.trim();
- const preview=document.getElementById("preview");
+function createMovie(){
+ const idea=document.getElementById("idea").value.trim();
+ if(!idea){alert("Please describe your movie idea first.");return;}
 
- if(!prompt){
-  alert("Please describe your story first!");
-  return;
- }
-
+ const title=document.getElementById("title").value.trim()||"The Untold Story";
  const style=document.getElementById("style").value;
+ const genre=document.getElementById("genre").value;
  const duration=document.getElementById("duration").value;
- const format=document.getElementById("format").value;
- const voice=document.getElementById("voice").value;
- const music=document.getElementById("music").value;
+ const language=document.getElementById("language").value;
+ const cast=Number(document.getElementById("cast").value);
 
- const scenes=[
-  ["Scene 1 - Opening","Establish the setting and introduce the main character."],
-  ["Scene 2 - Development","Build suspense and develop the story."],
-  ["Scene 3 - Climax","Show the most exciting moment of the story."],
-  ["Scene 4 - Ending","Deliver an emotional and memorable conclusion."]
+ const names=["Alex","Mira","Kael","Luna"];
+ const roles=["The main hero","The mysterious companion","The rival","The wise guide"];
+ const scenesData=[
+  ["THE OPENING","Introduce the world and the main character. Establish the setting and atmosphere.","Wide establishing shot, followed by a slow cinematic push-in.","Ambient atmosphere and a gentle musical introduction."],
+  ["THE DISCOVERY","The hero discovers something connected to the central mystery.","Close-up on the discovery, followed by a reaction shot.","A mysterious musical theme begins."],
+  ["THE CONFLICT","An obstacle challenges the hero. The stakes become clear.","Dynamic tracking shots and expressive close-ups.","Rising tension, dramatic percussion and sound effects."],
+  ["THE TURNING POINT","The hero makes an important choice and faces the consequences.","Slow-motion moment followed by a dramatic camera movement.","Emotional orchestral build."],
+  ["THE CLIMAX","The central conflict reaches its most important moment.","Wide action shot, detailed close-ups and dramatic lighting.","Powerful musical climax and cinematic impacts."],
+  ["THE ENDING","Resolve the main conflict and leave a memorable final image.","Slow pull-back into a final wide cinematic shot.","Emotional resolution and a gentle musical fade."]
  ];
 
- preview.innerHTML=`
- <div style="font-size:30px">🎬</div>
- <h3 style="color:#c5aaff">Your storyboard is ready!</h3>
- <p class="small">DEMO PREVIEW — No video has been rendered.</p>
- <div class="scene">
-  <strong>Your story</strong>
-  <p>${escapeHTML(prompt)}</p>
- </div>
- <div class="scene">
-  <strong>Production settings</strong>
-  <p>${escapeHTML(style)} · ${escapeHTML(duration)}</p>
-  <p>${escapeHTML(format)}</p>
-  <p>Voice: ${escapeHTML(voice)}</p>
-  <p>Music: ${escapeHTML(music)}</p>
- </div>
- ${scenes.map(s=>`
-  <div class="scene">
-   <strong>${s[0]}</strong>
-   <p>${s[1]}</p>
-  </div>
- `).join("")}
- <p class="small">Next milestone: Connect real AI video, voice and music generation.</p>
- <button class="generate" onclick="window.print()">Save storyboard as PDF</button>
- `;
+ const sceneCount=duration==="1 minute"?4:
+ duration==="3 minutes"?4:
+ duration==="5 minutes"?5:
+ duration==="10 minutes"?6:6;
+
+ let output=[];
+ let script=[];
+
+ script.push("CINEAI - MOVIE PRODUCTION PLAN");
+ script.push("Title: "+title);
+ script.push("Idea: "+idea);
+ script.push("Style: "+style);
+ script.push("Genre: "+genre);
+ script.push("Duration: "+duration);
+ script.push("Language: "+language);
+ script.push("");
+
+ document.getElementById("movieInfo").innerHTML=
+ `<div class="scene">
+ <h3>${escapeHTML(title)}</h3>
+ <p>${escapeHTML(idea)}</p>
+ <span class="pill">${escapeHTML(style)}</span>
+ <span class="pill">${escapeHTML(genre)}</span>
+ <span class="pill">${escapeHTML(duration)}</span>
+ <span class="pill">${escapeHTML(language)}</span>
+ <p class="small">Production planning draft · ${sceneCount} scenes</p>
+ </div>`;
+
+ let charHTML="";
+ for(let i=0;i<cast;i++){
+  let name=names[i];
+  charHTML+=`<div class="character">
+  <strong>${name}</strong>
+  <p class="small">${roles[i]}</p>
+  <p class="small">Visual direction: ${style} character design. Maintain the same facial features, hairstyle, costume and colors in every scene.</p>
+  <p class="small">Voice: ${i===0?"Confident and expressive":i===1?"Warm and thoughtful":i===2?"Deep and intense":"Calm and wise"}.</p>
+  </div>`;
+  script.push("CHARACTER "+(i+1)+": "+name+" - "+roles[i]);
+  script.push("Appearance: Keep character design consistent across all scenes.");
+ }
+ document.getElementById("characters").innerHTML=charHTML;
+
+ let sceneHTML="";
+ for(let i=0;i<sceneCount;i++){
+  let s=scenesData[i];
+  let heading=s[0];
+  let description=s[1];
+  let camera=s[2];
+  let sound=s[3];
+
+  let dialogue=i===0?
+  names[0]+": This is where our story begins.":
+  i===sceneCount-1?
+  names[0]+": Our journey has changed everything.":
+  names[0]+": We must keep moving forward.";
+
+  sceneHTML+=`<div class="scene">
+  <h3>SCENE ${i+1}: ${heading}</h3>
+  <p><strong>Action:</strong> ${description}</p>
+  <p><strong>Camera:</strong> ${camera}</p>
+  <p><strong>Dialogue draft:</strong> ${dialogue}</p>
+  <p><strong>Sound:</strong> ${sound}</p>
+  <p class="small">Visual style: ${escapeHTML(style)}</p>
+  </div>`;
+
+  script.push("SCENE "+(i+1)+": "+heading);
+  script.push("Action: "+description);
+  script.push("Camera: "+camera);
+  script.push("Dialogue draft: "+dialogue);
+  script.push("Sound: "+sound);
+  script.push("");
+ }
+
+ document.getElementById("scenes").innerHTML=sceneHTML;
+
+ document.getElementById("voicePlan").innerHTML=
+ `<div class="scene">
+ <p>Language: ${escapeHTML(language)}</p>
+ <p>Assign separate voice identities to each character.</p>
+ <p>Hero: confident, expressive delivery.</p>
+ <p>Companion: warm, natural delivery.</p>
+ <p>Antagonist: intense, controlled delivery.</p>
+ <p class="small">These are voice directions, not generated audio.</p>
+ </div>`;
+
+ document.getElementById("musicPlan").innerHTML=
+ `<div class="scene">
+ <p>Opening: atmospheric introduction.</p>
+ <p>Discovery: mysterious musical theme.</p>
+ <p>Conflict: rising tension and percussion.</p>
+ <p>Climax: powerful cinematic score.</p>
+ <p>Ending: emotional resolution and fade-out.</p>
+ <p class="small">These are music instructions, not generated music.</p>
+ </div>`;
+
+ script.push("VOICE DIRECTION");
+ script.push("Use distinct character voices in "+language+".");
+ script.push("MUSIC: Atmospheric opening, tension, climax and emotional ending.");
+ script.push("");
+ script.push("NOTE: This is a locally generated planning template, not an AI-generated screenplay or video.");
+
+ currentScript=script.join("\n");
+
+ const result=document.getElementById("results");
+ result.style.display="block";
+ result.scrollIntoView({behavior:"smooth"});
+}
+
+function downloadScript(){
+ if(!currentScript)return;
+ const blob=new Blob([currentScript],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="CineAI-Movie-Script.txt";
+ a.click();
+ URL.revokeObjectURL(url);
 }
 </script>
 </body>
